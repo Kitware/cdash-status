@@ -64,6 +64,10 @@ Declaring `permissions:` explicitly matters because some
 repositories default the token to write access for all scopes, and the block
 restricts it to just this one.
 
+### Default policy for `pull_request_target`
+
+GitHub blocks workflows triggered by `pull_request_target` in public repositories that have no applicable Actions event policy (the [default policy](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target)). It does not apply to private or internal repositories, and it does not override a policy you have already configured. GitHub enforces it from December 2, 2026 for repositories that were using the default. In a public repository, the `pull_request_target` trigger in the example above then needs an Actions event policy that explicitly allows it, otherwise the status is not posted for pull requests. Allowing the event is safe here because the workflow never checks out or runs pull request code.
+
 Since the action runs with a write token, consider pinning it to a full commit
 SHA (`Kitware/cdash-status@<full-sha>`) instead of a tag such as `@v3`.
 
